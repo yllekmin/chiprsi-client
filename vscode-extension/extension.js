@@ -142,11 +142,11 @@ async function check() {
     if (h.code !== 200 || !health || !health.version) {
       return vscode.window.showErrorMessage(`${url} answered, but it is not a chipRSI server (HTTP ${h.code}). Check chiprsi.url and the tunnel's port.`);
     }
-    if (!hasToken()) return vscode.window.showWarningMessage(`Server OK (${health.workdir}), but no token is set.`, "Set Token…").then((p) => p && setToken());
+    if (!hasToken()) return vscode.window.showWarningMessage(`Server OK (chipRSI ${health.version}), but no token is set.`, "Set Token…").then((p) => p && setToken());
     const s = await get(url + "/v1/sessions", fs.readFileSync(TOKEN_FILE, "utf8").trim());
     if (s.code === 401) return vscode.window.showErrorMessage("Server OK, but it rejected the token.", "Set Token…").then((p) => p && setToken());
     const n = JSON.parse(s.body).sessions.length;
-    vscode.window.showInformationMessage(`chipRSI OK: ${url}, agent in ${health.workdir}, ${n} session(s).`);
+    vscode.window.showInformationMessage(`chipRSI OK: ${url}, server ${health.version}, ${n} session(s).`);
   } catch (e) {
     const tip = cfg().get("sshHost") ? " Is the tunnel open? (chipRSI: Open SSH Tunnel)" : " Is the server running, or a tunnel needed?";
     vscode.window.showErrorMessage(`Cannot reach ${url}: ${e.message}.${tip}`);
