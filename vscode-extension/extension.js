@@ -108,7 +108,7 @@ async function askSelection() {
 
 async function setToken() {
   const tok = await vscode.window.showInputBox({
-    prompt: "chipRSI bearer token (crsi_…), from `python3 server.py add-token NAME` on the server",
+    prompt: "chipRSI bearer token (crsi_…), from your chipRSI server's admin",
     password: true,
     ignoreFocusOut: true,
     validateInput: (v) => (v.trim().startsWith("crsi_") ? null : "a chipRSI token starts with crsi_"),

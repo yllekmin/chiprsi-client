@@ -1,7 +1,7 @@
 {
   "name": "chiprsi",
   "displayName": "chipRSI",
-  "description": "Prompt the chipRSI agent (Claude Code in exp-data-sft) from VS Code, through the chiprsi CLI.",
+  "description": "Prompt the chipRSI agent (a Claude Code agent on a chipRSI server) from VS Code, through the chiprsi CLI.",
   "version": "0.2.0",
   "publisher": "chiprsi",
   "license": "UNLICENSED",

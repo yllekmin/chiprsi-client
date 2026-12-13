@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""chiprsi.py -- remote client for chiprsi_api: prompt the agent in exp-data-sft as if you were at its terminal.
+"""chiprsi.py -- client for a chipRSI server: prompt its agent as if you were at its terminal.
 
 Standard library only; copy this one file to the remote machine.
     export CHIPRSI_URL=http://127.0.0.1:8780      # e.g. through  ssh -L 8780:127.0.0.1:8780 host

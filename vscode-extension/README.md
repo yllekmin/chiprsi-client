@@ -1,6 +1,6 @@
 # chipRSI for VS Code
 
-Prompt the chipRSI agent (Claude Code working in `exp-data-sft` on the chipRSI server) from VS Code. Each command
+Prompt the chipRSI agent (a Claude Code agent on a chipRSI server) from VS Code. Each command
 opens an integrated terminal running the bundled `chiprsi` CLI, so you see the agent stream its work and its tool
 calls. Ctrl-C in that terminal stops the running turn.
 
@@ -31,7 +31,7 @@ calls. Ctrl-C in that terminal stops the running turn.
 2. **On your laptop, not over Remote-SSH:** set `chiprsi.sshHost` to the server's `~/.ssh/config` alias, then run
    *chipRSI: Open SSH Tunnel*. **Over Remote-SSH to the server itself:** no tunnel is needed; the default
    `chiprsi.url` (`http://127.0.0.1:8780`) already points at the server.
-3. *chipRSI: Set Token…* with the token from `python3 server.py add-token NAME` on the server.
+3. *chipRSI: Set Token…* with the token your chipRSI server's admin gave you.
 4. *chipRSI: Check Connection*, then *chipRSI: Start Chat*.
 
 Needs Python 3.8+ where the extension runs (`chiprsi.python`). The extension runs wherever the workspace is, so in a
