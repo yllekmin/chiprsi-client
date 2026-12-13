@@ -1,0 +1,148 @@
+{
+  "name": "chiprsi",
+  "displayName": "chipRSI",
+  "description": "Prompt the chipRSI agent (Claude Code in exp-data-sft) from VS Code, through the chiprsi CLI.",
+  "version": "0.2.0",
+  "publisher": "chiprsi",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "chiprsi.chat",
+        "title": "Start Chat (new session)",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.continueChat",
+        "title": "Continue Last Session",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.ask",
+        "title": "Ask\u2026",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.askSelection",
+        "title": "Ask About Selection\u2026",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.sessions",
+        "title": "List Sessions",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.openTerminal",
+        "title": "Open CLI Terminal",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.setToken",
+        "title": "Set Token\u2026",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.check",
+        "title": "Check Connection",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.openTunnel",
+        "title": "Open SSH Tunnel",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.init",
+        "title": "Init Project (scaffold task.yaml)",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.checkProject",
+        "title": "Check Project",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.run",
+        "title": "Run Optimization\u2026",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.status",
+        "title": "Job Status",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.logs",
+        "title": "Follow Job Log",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.apply",
+        "title": "Apply Best Design to a Git Branch",
+        "category": "chipRSI"
+      },
+      {
+        "command": "chiprsi.improve",
+        "title": "Propose a Better Skill",
+        "category": "chipRSI"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "chiprsi.askSelection",
+          "when": "editorHasSelection",
+          "group": "chiprsi@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "chiprsi.chat",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r"
+      }
+    ],
+    "configuration": {
+      "title": "chipRSI",
+      "properties": {
+        "chiprsi.url": {
+          "type": "string",
+          "default": "http://127.0.0.1:8780",
+          "description": "The chipRSI API server (the local end of the SSH tunnel, or the server itself)."
+        },
+        "chiprsi.python": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python 3 used to run the bundled chiprsi CLI."
+        },
+        "chiprsi.sshHost": {
+          "type": "string",
+          "default": "",
+          "description": "SSH host or ~/.ssh/config alias of the server. When set, 'Open SSH Tunnel' forwards chiprsi.url's port to the server's 127.0.0.1:8780."
+        },
+        "chiprsi.remotePort": {
+          "type": "number",
+          "default": 8780,
+          "description": "Port the API server listens on, on the server's 127.0.0.1."
+        },
+        "chiprsi.addCliToPath": {
+          "type": "boolean",
+          "default": true,
+          "description": "Put the bundled `chiprsi` command on PATH in VS Code's integrated terminals."
+        }
+      }
+    }
+  }
+}

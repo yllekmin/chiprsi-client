@@ -1,0 +1,4 @@
+#!/bin/sh
+# chiprsi: the chipRSI CLI bundled with the VS Code extension (see chiprsi --help)
+d=$(dirname "$0"); f="$d/../chiprsi.py"; [ -f "$f" ] || f="$d/../../chiprsi.py"   # packaged | source tree
+exec "${CHIPRSI_PYTHON:-python3}" "$f" "$@"

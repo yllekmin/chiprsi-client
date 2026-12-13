@@ -1,0 +1,17 @@
+chiprsi: 1
+name: popcount32
+design:
+  top: popcount32
+  files: [rtl/**/*.sv]
+testbench:
+  top: tb_popcount32
+  files: [tb/tb_popcount32.sv]
+  pass_regex: "TEST PASSED"
+target:
+  clock_port: clk
+  freq_mhz: 200
+objective: area
+gates:
+  fmax_mhz_min: 110
+notes: |
+  Keep the interface and the 1-cycle latency.
